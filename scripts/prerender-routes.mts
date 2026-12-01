@@ -158,6 +158,7 @@ const routes: RouteMeta[] = [
   },
   {
     path: "learn",
+    noindex: true,
     title: "Learn — Study Tools and Practice | SmartMind",
     description:
       "SmartMind's learning workspace: practice quizzes, a study assistant, and tools to help Rwandan students learn faster.",
@@ -182,6 +183,7 @@ const routes: RouteMeta[] = [
   },
   {
     path: "ai-writer",
+    noindex: true,
     title: "Writer — Letters and Documents | SmartMind",
     description:
       "Draft letters, CVs, and documents with SmartMind's writing tool. Export your work as PDF, DOCX, or TXT.",
@@ -190,6 +192,7 @@ const routes: RouteMeta[] = [
   },
   {
     path: "ai-homework-helper",
+    noindex: true,
     title: "Homework Helper — SmartMind",
     description:
       "Get step-by-step help understanding homework questions. Learn the method, not just the answer.",
@@ -206,6 +209,7 @@ const routes: RouteMeta[] = [
   },
   {
     path: "dev",
+    noindex: true,
     title: "Dev Mode — Learn to Code | SmartMind",
     description:
       "Practice coding inside SmartMind's Dev Mode: a beginner-friendly coding workspace with a code assistant, exercises, and progress ranks.",
@@ -214,6 +218,7 @@ const routes: RouteMeta[] = [
   },
   {
     path: "ai-detector",
+    noindex: true,
     title: "Writing Checker — SmartMind",
     description:
       "Check whether a piece of writing shows signs of being AI-generated, and get tips to make it more natural and original.",
@@ -222,6 +227,7 @@ const routes: RouteMeta[] = [
   },
   {
     path: "generate-image",
+    noindex: true,
     title: "Design Studio — Image Creator | SmartMind",
     description:
       "Create images from text descriptions with SmartMind's Design Studio. Choose a style, generate, and download your image.",
@@ -230,6 +236,7 @@ const routes: RouteMeta[] = [
   },
   {
     path: "build-app-prompt",
+    noindex: true,
     title: "App Idea Prompts — SmartMind",
     description:
       "Turn your app idea into a clear, structured prompt you can use with AI app builders. A practical exercise for ICT students.",
