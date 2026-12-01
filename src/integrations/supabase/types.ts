@@ -22,6 +22,7 @@ export type Database = {
           seen_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           announcement_id: string
           created_at?: string
@@ -55,6 +56,7 @@ export type Database = {
           message: string
           recipient_count: number
         }
+        ComputedFields: never
         Insert: {
           audience?: string
           created_at?: string
@@ -81,6 +83,7 @@ export type Database = {
           owner_id: string
           subscription_id: string
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           id?: string
@@ -118,6 +121,7 @@ export type Database = {
           transaction_ref: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_rwf: number
           confirmed_at?: string | null
@@ -162,6 +166,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -189,6 +194,7 @@ export type Database = {
           token: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -216,6 +222,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string | null
@@ -252,6 +259,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -282,6 +290,7 @@ export type Database = {
           sort_order: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           created_at?: string
@@ -318,6 +327,7 @@ export type Database = {
           id: string
           level: Database["public"]["Enums"]["tvet_level"]
         }
+        ComputedFields: never
         Insert: {
           course_id: string
           created_at?: string
@@ -352,6 +362,7 @@ export type Database = {
           source_url: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -398,10 +409,11 @@ export type Database = {
           url: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           content?: string | null
-          content_length?: number | null
+          content_length?: never
           created_at?: string
           extracted_text?: string | null
           id?: string
@@ -418,7 +430,7 @@ export type Database = {
         Update: {
           author?: string | null
           content?: string | null
-          content_length?: number | null
+          content_length?: never
           created_at?: string
           extracted_text?: string | null
           id?: string
@@ -450,6 +462,7 @@ export type Database = {
           metadata: Json | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           created_at?: string
@@ -473,6 +486,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -509,7 +523,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      show_limit: { Args: never; Returns: number }
+      show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
     }
     Enums: {
