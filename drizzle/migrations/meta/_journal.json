@@ -36,6 +36,13 @@
       "when": 1796123349870,
       "tag": "0004_tighten_tvet_storage_read",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796377590971,
+      "tag": "0005_block_disposable_registration_domains",
+      "breakpoints": true
     }
   ]
 }

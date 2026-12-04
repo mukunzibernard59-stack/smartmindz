@@ -75,6 +75,19 @@ export type Database = {
         }
         Relationships: []
       }
+      disposable_email_domains: {
+        Row: {
+          domain: string
+        }
+        ComputedFields: never
+        Insert: {
+          domain: string
+        }
+        Update: {
+          domain?: string
+        }
+        Relationships: []
+      }
       family_members: {
         Row: {
           added_at: string
@@ -521,6 +534,10 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      is_disposable_registration_email: {
+        Args: { email_address: string }
         Returns: boolean
       }
       show_limit: { Args: Record<PropertyKey, never>; Returns: number }

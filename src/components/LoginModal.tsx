@@ -12,6 +12,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { Mail, Lock, User, BookOpen, Loader2, Eye, EyeOff, CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/hooks/useAuth';
+import { DISPOSABLE_EMAIL_MESSAGE, isDisposableEmail } from '@/lib/disposableEmail';
 
 interface LoginModalProps {
   open: boolean;
@@ -35,6 +36,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ open, onOpenChange, defaultTab 
 
   // Validation
   const emailValid = EMAIL_REGEX.test(email);
+  const disposableEmail = !isLogin && isDisposableEmail(email);
   const passwordChecks = useMemo(() => ({
     length: password.length >= 8,
     uppercase: /[A-Z]/.test(password),
@@ -50,7 +52,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ open, onOpenChange, defaultTab 
   // Allow submission even with weak password — just warn
   const formValid = isLogin
     ? emailValid && password.length >= 6
-    : emailValid && password.length >= 6 && nameValid;
+    : emailValid && !disposableEmail && password.length >= 6 && nameValid;
 
   const handleBlur = (field: string) => setTouched(prev => ({ ...prev, [field]: true }));
 
@@ -59,7 +61,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ open, onOpenChange, defaultTab 
     e.preventDefault();
     if (!formValid) {
       setTouched({ email: true, password: true, name: true });
-      toast.error('Please fix the errors before submitting');
+      toast.error(disposableEmail ? DISPOSABLE_EMAIL_MESSAGE : 'Please fix the errors before submitting');
       return;
     }
 
@@ -138,9 +140,10 @@ const LoginModal: React.FC<LoginModalProps> = ({ open, onOpenChange, defaultTab 
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input id="email" type="email" placeholder="user@example.com" value={email} onChange={e => setEmail(e.target.value)} onBlur={() => handleBlur('email')} className="pl-10 pr-8" />
-                <div className="absolute right-3 top-1/2 -translate-y-1/2"><ValidationIcon valid={emailValid} show={touched.email && email.length > 0} /></div>
+                <div className="absolute right-3 top-1/2 -translate-y-1/2"><ValidationIcon valid={emailValid && !disposableEmail} show={touched.email && email.length > 0} /></div>
               </div>
               {touched.email && email.length > 0 && !emailValid && <p className="text-xs text-destructive flex items-center gap-1"><AlertCircle className="h-3 w-3" />Enter a valid email (e.g. user@example.com)</p>}
+              {emailValid && disposableEmail && <p role="alert" className="text-xs text-destructive flex items-center gap-1"><AlertCircle className="h-3 w-3 shrink-0" />{DISPOSABLE_EMAIL_MESSAGE}</p>}
             </div>
 
             <div className="space-y-1.5">
