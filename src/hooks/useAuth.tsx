@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
-import { DISPOSABLE_EMAIL_MESSAGE, isDisposableEmail } from '@/lib/disposableEmail';
 
 export interface Profile {
   id: string;
@@ -78,13 +77,10 @@ export const useAuth = () => {
   }, [fetchProfile]);
 
   const signUp = useCallback(async (email: string, password: string, name?: string) => {
-    if (isDisposableEmail(email)) {
-      return { data: { user: null, session: null }, error: new Error(DISPOSABLE_EMAIL_MESSAGE) };
-    }
     const redirectUrl = `${window.location.origin}/`;
     
     const { data, error } = await supabase.auth.signUp({
-      email: email.trim(),
+      email,
       password,
       options: {
         emailRedirectTo: redirectUrl,
