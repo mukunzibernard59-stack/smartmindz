@@ -90,7 +90,7 @@ const AIAssistantTab: React.FC = () => {
 
     /* ---- Hybrid retrieval: simple definitional questions skip the AI
        and answer instantly from Wikipedia. Falls back to AI on miss. ---- */
-    if (!fileContext && classifyQuestion(sanitizedText) === 'SIMPLE') {
+    if (!fileContext && classifyQuestion(sanitizedText, messages) === 'SIMPLE') {
       try {
         const topic = extractTopic(sanitizedText);
         const wiki = await fetchWikipediaAnswer(topic);

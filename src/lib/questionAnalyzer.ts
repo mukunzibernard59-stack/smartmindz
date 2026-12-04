@@ -7,6 +7,7 @@
 export type QuestionKind = 'SIMPLE' | 'COMPLEX';
 
 const COMPLEX_PATTERNS: RegExp[] = [
+  /\b(quiz|quizzes|multiple[- ]choice|practice question|test me)\b/i,
   /\b(explain .* deeply|in detail|step[- ]by[- ]step)\b/i,
   /\b(compare|vs\.?|versus|difference between)\b/i,
   /\b(debug|fix this code|why (does|is) my)\b/i,
@@ -30,10 +31,23 @@ export function extractTopic(question: string): string {
   return t || question.trim();
 }
 
-/** Classify a user message. */
-export function classifyQuestion(raw: string): QuestionKind {
+type ConversationMessage = { role: string; content: string };
+
+/** Only standalone lookups may skip the context-aware assistant. */
+export function classifyQuestion(raw: string, history: readonly ConversationMessage[] = []): QuestionKind {
   const q = (raw || '').trim();
   if (!q) return 'COMPLEX';
+
+  // Letters, numbers and answer selections are replies, not article topics.
+  if (/^(?:[a-z]|\d+)[.!?)]?$/i.test(q) || /^(?:(?:my\s+)?answer\s*(?:is\s*)?|(?:i\s+)?(?:choose|pick|select)\s+|option\s+|choice\s+)[a-z0-9]\b/i.test(q)) {
+    return 'COMPLEX';
+  }
+
+  // Once a conversation is underway, even definition-shaped questions can
+  // refer to its quiz or lesson. Keep all subsequent replies in context.
+  if (history.some(message => message.role === 'assistant' && message.content.trim())) {
+    return 'COMPLEX';
+  }
 
   // Complex wins if any complex pattern matches.
   for (const p of COMPLEX_PATTERNS) if (p.test(q)) return 'COMPLEX';
