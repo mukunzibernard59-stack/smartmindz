@@ -1,10 +1,11 @@
 import { describe, test } from 'node:test';
 import { strict as assert } from 'node:assert';
-import { DISPOSABLE_EMAIL_DOMAINS, isDisposableEmail } from './disposableEmail';
+import domains from '../data/disposableEmailDomains.json';
+import { isDisposableEmail } from './disposableEmail';
 
 describe('disposable email registration policy', () => {
   test('known disposable domains are blocked', () => {
-    for (const domain of DISPOSABLE_EMAIL_DOMAINS) assert.equal(isDisposableEmail(`student@${domain}`), true, domain);
+    for (const domain of domains) assert.equal(isDisposableEmail(`student@${domain}`), true, domain);
     assert.equal(isDisposableEmail('student@mailinator.com'), true);
     assert.equal(isDisposableEmail('student@10minutemail.com'), true);
     assert.equal(isDisposableEmail('student@yopmail.com'), true);
