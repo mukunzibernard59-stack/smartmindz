@@ -1,8 +1,8 @@
 # AdSense-readiness overhaul (smartmindz.site)
 
 ## New requests
-- [ ] Block known disposable email domains at registration, preserve existing profiles, and verify rejection and normal-domain handling.
-- [ ] Check currently verifiable AdSense readiness and explain any remaining approval limits.
+- [x] Block known disposable email domains at registration, preserve existing profiles, and verify rejection and normal-domain handling — client tests pass; backend rejects direct disposable signup and permits regular-domain checks. Full registration-screen testing remains unverified because the local preview serves a blank page independently of compilation.
+- [x] Check currently verifiable AdSense readiness and explain any remaining approval limits — live ads.txt and ownership tag verified; Google approval cannot be confirmed.
 - [x] Complete inspection-only Gemini preparation report; app services and credentials unchanged; hosted function versions remain unverified.
 - [x] Clarify first-campaign intent — user wants AdSense earnings, not paid promotion; no campaign or spending created. Signup goal: all learners in Rwanda.
 
