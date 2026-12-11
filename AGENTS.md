@@ -3,3 +3,4 @@
 - Public library availability is derived from accessible resources without fetching their content; empty curriculum branches are deleted on owner request, so admins create modules when uploading.
 - Static route output must not contain a branded loading splash or off-screen crawler-only text; no-JavaScript fallback content belongs in `noscript`.
 - Hybrid assistant retrieval uses the shared context-aware question classifier; answer selections and conversational follow-ups stay with chat history so quiz replies cannot become unrelated encyclopedia lookups.
+- Disposable registration domains are checked by the signup helper and the existing server-side profile-creation trigger; keep the client JSON and database blocklist synchronized so bypassing the form cannot create a blocked account.

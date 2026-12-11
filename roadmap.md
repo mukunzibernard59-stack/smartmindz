@@ -1,6 +1,8 @@
 # AdSense-readiness overhaul (smartmindz.site)
 
 ## New requests
+- [ ] Block known disposable email domains at registration, preserve existing profiles, and verify rejection and normal-domain handling.
+- [ ] Check currently verifiable AdSense readiness and explain any remaining approval limits.
 - [x] Complete inspection-only Gemini preparation report; app services and credentials unchanged; hosted function versions remain unverified.
 - [x] Clarify first-campaign intent — user wants AdSense earnings, not paid promotion; no campaign or spending created. Signup goal: all learners in Rwanda.
 
