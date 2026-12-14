@@ -1,5 +1,11 @@
 # AdSense-readiness overhaul (smartmindz.site)
 
+## Current review
+- [ ] Audit all public screens for content quality, duplication, navigation, metadata, indexability, and mobile usability.
+- [ ] Fix confirmed content and technical issues without changing advertising, authentication, schemas, or educational resources.
+- [ ] Verify the production build, public navigation, static output, and focused regression tests.
+- [ ] Provide the requested compliance report and manual-review checklist without submitting a review.
+
 ## New requests
 - [x] Block known disposable email domains at registration, preserve existing profiles, and verify rejection and normal-domain handling — client tests pass; backend rejects direct disposable signup and permits regular-domain checks. Full registration-screen testing remains unverified because the local preview serves a blank page independently of compilation.
 - [x] Check currently verifiable AdSense readiness and explain any remaining approval limits — live ads.txt and ownership tag verified; Google approval cannot be confirmed.
