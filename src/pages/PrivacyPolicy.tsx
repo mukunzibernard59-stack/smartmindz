@@ -27,7 +27,7 @@ const PrivacyPolicy: React.FC = () => {
               <h1 className="text-3xl font-bold">Privacy Policy</h1>
               <p className="text-muted-foreground flex items-center gap-2">
                 <Calendar className="h-4 w-4" />
-                Last updated: January 2025
+                Last updated: December 2026
               </p>
             </div>
           </div>
@@ -45,7 +45,7 @@ const PrivacyPolicy: React.FC = () => {
                 <li><strong>Account Information:</strong> Email address and profile data when you create an account.</li>
                 <li><strong>Usage Data:</strong> Learning progress, quiz scores, and interaction history to personalize your experience.</li>
                 <li><strong>Device Information:</strong> Browser type, device type, and language preferences for optimization.</li>
-                <li><strong>Voice Data:</strong> Voice inputs are processed in real-time and not permanently stored.</li>
+                <li><strong>Voice Data:</strong> Voice input may be processed by your browser or its speech service. Transcribed text is handled like other text you submit. Provider retention practices can vary.</li>
               </ul>
             </section>
 
@@ -58,7 +58,7 @@ const PrivacyPolicy: React.FC = () => {
                 <li>Provide personalized AI-powered learning assistance</li>
                 <li>Generate study notes and quizzes tailored to your curriculum</li>
                 <li>Track and display your learning progress and streaks</li>
-                <li>Improve our AI models and educational content</li>
+                <li>Improve the service and identify learning-content problems</li>
                 <li>Send important updates about your account and our service</li>
               </ul>
             </section>
@@ -72,7 +72,7 @@ const PrivacyPolicy: React.FC = () => {
                 We do not sell your personal information. We may share data with:
               </p>
               <ul className="space-y-2 text-muted-foreground">
-                <li><strong>AI Service Providers:</strong> To process your learning queries (data is anonymized).</li>
+                <li><strong>AI Service Providers:</strong> To process the questions, conversation context and attachments needed to produce a response. Do not submit private identifiers or other sensitive information.</li>
                 <li><strong>Analytics Services:</strong> To understand usage patterns and improve the platform.</li>
               </ul>
             </section>
@@ -118,9 +118,8 @@ const PrivacyPolicy: React.FC = () => {
             <section className="bg-card rounded-xl p-6 border">
               <h2 className="text-xl font-semibold mb-4">Data Security</h2>
               <p className="text-muted-foreground">
-                We implement industry-standard security measures to protect your data, including encryption 
-                in transit and at rest, secure authentication, and regular security audits. However, no 
-                method of transmission over the Internet is 100% secure.
+                We use secure connections and authenticated access for account features. Access controls help protect stored data,
+                but no method of transmission or storage is completely secure. Avoid sending sensitive information in questions or attachments.
               </p>
             </section>
 

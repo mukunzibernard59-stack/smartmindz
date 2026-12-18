@@ -1,19 +1,22 @@
 import React from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
+import NotFound from './NotFound';
 import Navbar from '@/components/Navbar';
 import ContentAd from '@/components/ContentAd';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import { getGuideBySlug, studyGuides } from '@/data/studyGuides';
+import { guideExamples } from '@/data/guideExamples';
 import { ArrowLeft, BookOpen, HelpCircle, Library as LibraryIcon } from 'lucide-react';
 
 const StudyGuide: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const guide = slug ? getGuideBySlug(slug) : undefined;
 
-  if (!guide) return <Navigate to="/guides" replace />;
+  if (!guide) return <NotFound />;
 
   const related = studyGuides.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  const example = guideExamples[guide.slug];
 
   return (
     <div className="min-h-screen bg-background">
@@ -33,7 +36,7 @@ const StudyGuide: React.FC = () => {
         }}
       />
       <Navbar />
-      <main className="container mx-auto px-4 py-12 max-w-3xl">
+      <main className="container mx-auto px-4 pt-24 pb-12 max-w-3xl">
         <Link to="/guides" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary mb-6">
           <ArrowLeft className="h-4 w-4" /> Back to Study Guides
         </Link>
@@ -46,6 +49,14 @@ const StudyGuide: React.FC = () => {
             {guide.intro.map((p, i) => (
               <p key={i} className="text-foreground/90 leading-relaxed">{p}</p>
             ))}
+          </section>
+
+          <section className="mb-10">
+            <h2 className="text-2xl font-bold mb-4">Learning objectives</h2>
+            <p className="text-muted-foreground mb-3">After this overview, aim to explain these topics in your own words and apply them to the practice scenarios below.</p>
+            <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+              {guide.keyTopics.map((topic) => <li key={topic.title}>Explain the main purpose and a practical use of {topic.title.toLowerCase()}.</li>)}
+            </ul>
           </section>
 
           <section className="mb-10">
@@ -76,6 +87,18 @@ const StudyGuide: React.FC = () => {
             </div>
           </section>
 
+          {example && (
+            <section className="mb-10">
+              <h2 className="text-2xl font-bold mb-4">Worked classroom example</h2>
+              <p className="text-foreground mb-3"><strong>Objective:</strong> {example.objective}</p>
+              <p className="text-muted-foreground mb-4">{example.task}</p>
+              <ol className="list-decimal pl-6 space-y-3 text-muted-foreground">
+                {example.steps.map((step) => <li key={step}>{step}</li>)}
+              </ol>
+              <p className="mt-4 text-foreground"><strong>Check your reasoning:</strong> {example.check}</p>
+            </section>
+          )}
+
           <section className="mb-10">
             <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
               <HelpCircle className="h-6 w-6 text-primary" /> Practice Questions
@@ -96,7 +119,7 @@ const StudyGuide: React.FC = () => {
             <ul className="space-y-2 text-muted-foreground">
               <li>
                 Explore the full <Link to="/library" className="text-primary hover:underline">TVET Library</Link> for
-                your school's official courses, levels and resources in this sector.
+                available course notes and documents. Library coverage varies by subject; these overviews do not imply that every sector has downloadable notes.
               </li>
               <li>
                 Practice explaining these topics out loud with <Link to="/learn" className="text-primary hover:underline">Smart Tutor</Link>,

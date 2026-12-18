@@ -111,7 +111,7 @@ const HowTo: React.FC = () => (
       }}
     />
     <Navbar />
-    <main className="container mx-auto px-4 py-12 max-w-4xl">
+    <main className="container mx-auto px-4 pt-24 pb-12 max-w-4xl">
       <header className="mb-10">
         <h1 className="text-4xl md:text-5xl font-bold mb-3">How-To Guides</h1>
         <p className="text-lg text-muted-foreground">

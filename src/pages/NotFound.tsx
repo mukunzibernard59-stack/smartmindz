@@ -14,6 +14,8 @@ const NotFound = () => {
       <Helmet>
         <title>Page not found — SmartMind</title>
         <meta name="robots" content="noindex,follow" />
+        <meta name="description" content="This SmartMind page could not be found. Browse the library, study guides or contact the team." />
+        <link rel="canonical" href={`https://smartmindz.site${location.pathname}`} />
       </Helmet>
       <div className="max-w-md text-center">
         <h1 className="mb-3 text-4xl font-bold">Page not found</h1>

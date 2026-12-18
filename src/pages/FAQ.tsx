@@ -19,15 +19,15 @@ const faqs = [
   },
   {
     q: 'Which languages are supported?',
-    a: 'The interface and Smart Tutor support English, French, Kinyarwanda, and Swahili. The Translator handles over 100 languages including full native Kinyarwanda.',
+    a: 'The interface and Smart Tutor support English, French, Kinyarwanda, and Swahili. The Translator offers additional languages; translation accuracy and available speech voices vary.',
   },
   {
     q: 'What is the Rwanda TVET Library?',
-    a: 'It is a searchable, in-app library of the official Rwanda Polytechnic (RTB) curriculum organized by sector, course, level (L3–L5), and module. Each module contains notes, PDFs, and practice questions.',
+    a: 'It is a searchable collection of available course notes and documents organized by sector, course, level, and module. Current holdings focus on Software Development. Resources vary by module. SmartMind is independent of the Rwanda TVET Board (RTB) and Rwanda Polytechnic.',
   },
   {
     q: 'How accurate are the Smart Tutor answers?',
-    a: 'Answers are generated from established curriculum sources and reviewed periodically. For exam preparation always cross-check with your official course notes, and use the Tutor as a study partner rather than a single source of truth.',
+    a: 'The Tutor generates responses using your question, conversation and available learning context. Answers are not individually reviewed before display and may be incorrect. Cross-check them with your teacher and official notes, especially for exams.',
   },
   {
     q: 'Can teachers use SmartMind?',
@@ -35,7 +35,7 @@ const faqs = [
   },
   {
     q: 'How is my data protected?',
-    a: 'Chat conversations stay on your device by default. If you sign in, data is stored using industry-standard encryption. We never sell personal data. See the Privacy Policy for details.',
+    a: 'Some history is stored on your device. Questions and attachments may be processed by external services to provide answers. Account features use authenticated access. Do not include sensitive personal information in prompts; see the Privacy Policy for details.',
   },
   {
     q: 'Can I contribute content?',
@@ -64,7 +64,7 @@ const FAQ: React.FC = () => (
       }}
     />
     <Navbar />
-    <main className="container mx-auto px-4 py-12 max-w-3xl">
+    <main className="container mx-auto px-4 pt-24 pb-12 max-w-3xl">
       <h1 className="text-4xl font-bold mb-4">Frequently Asked Questions</h1>
       <p className="text-muted-foreground mb-8">
         Everything you might want to know about SmartMind — how it works, what it costs, and how

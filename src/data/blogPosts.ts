@@ -196,11 +196,11 @@ Anki remains the undefeated champion. It is free on Android and desktop, and its
 
 ## Reading And Textbooks
 
-The Internet Archive's open library gives you free access to millions of textbooks. Project Gutenberg covers everything out of copyright, which for TVET means most of the fundamental engineering, agriculture, and economics classics. Combine these with the SmartMind TVET Library for Rwanda-specific curriculum coverage.
+Open Library provides a catalogue and borrowing options whose availability varies by book and location. Project Gutenberg offers many public-domain books, but it is not a complete collection of current TVET textbooks. Check the edition, relevance and rights before relying on an external text. Combine these with the SmartMind TVET Library for Rwanda-specific curriculum coverage.
 
 ## Practice And Past Papers
 
-For national curriculum, the Rwanda TVET Board publishes past assessment items on its official portal. For international qualifications like Cambridge or IB, the Physics And Maths Tutor site is free and comprehensive. Time yourself; mark honestly.
+For national curriculum, ask your teacher or school for approved past assessment items and their current official sources. For international qualifications like Cambridge or IB, the Physics And Maths Tutor site is free and comprehensive. Time yourself; mark honestly.
 
 ## What To Skip
 
@@ -257,7 +257,7 @@ Pick one weak topic from your current module and open the SmartMind TVET Library
     date: '2026-06-14',
     readMinutes: 4,
     tags: ['Career', 'CV', 'Jobs'],
-    content: `A first CV is uniquely hard to write. You feel like you have nothing to say, so you either leave it too short or you pad it with things nobody will read. This guide shows what actually goes on a strong first-job CV in Rwanda, drawn from what recruiters at both local firms and international NGOs consistently tell us.
+    content: `A first CV is uniquely hard to write. You feel like you have nothing to say, so you either leave it too short or you pad it with things nobody will read. This guide shows what actually goes on a strong first-job CV in Rwanda, with examples you can adapt to your own genuine experience.
 
 ## Keep It To One Page
 
@@ -277,7 +277,7 @@ If you have no formal jobs yet, promote your significant school and community pr
 
 ## Include Certifications, Skip The Photo
 
-List every course, certificate, and workshop, even short online ones, with dates. In Rwanda, most professional employers no longer expect a photo on the CV and some large organisations discard CVs that include one to avoid bias. Include your national ID and email, and a phone number that reaches you the same day.
+List every course, certificate, and workshop, even short online ones, with dates. Photo requirements vary by employer. Follow the vacancy instructions; otherwise keep the CV focused on relevant skills and experience. Include a professional email and a reachable phone number. Do not put your national ID, bank details or other sensitive identifiers on a general CV; provide documents only when a verified employer explicitly requires them through a secure process.
 
 ## Proofread — Twice
 
@@ -339,7 +339,7 @@ Open the SmartMind Writer Studio, start the "First Job CV" template, and turn on
 
 ## Create A Study Mode
 
-On both Android and iPhone you can create a Focus profile that silences everything except calls from family. Set it to activate every day at your usual study time. Notifications are the number-one killer of deep study — a single WhatsApp preview breaks concentration for roughly 15 minutes even if you ignore it. Do not rely on willpower; make the phone stop asking.
+On both Android and iPhone you can create a Focus profile that silences everything except calls from family. Set it to activate every day at your usual study time. Notifications are the number-one killer of deep study — a notification preview can interrupt concentration even when you do not answer it. Do not rely on willpower; make the phone stop asking.
 
 ## Use One App At A Time
 
@@ -351,7 +351,7 @@ Twenty-five minutes of study, five minutes of movement. This is old advice becau
 
 ## Keep Social Apps On A Separate Home Screen
 
-Move Instagram, TikTok, WhatsApp, and Facebook off your main home screen. The single act of having to swipe an extra page reduces accidental opens by roughly half. If a specific app has become genuinely destructive, uninstall it for a week. You will not miss it.
+Move Instagram, TikTok, WhatsApp, and Facebook off your main home screen. Making an app less immediately visible can help you avoid opening it out of habit. If a specific app has become genuinely destructive, uninstall it for a week. You will not miss it.
 
 ## Use SmartMind As Your Study Hub
 
@@ -359,7 +359,7 @@ Because SmartMind combines notes, tutor, and quizzes in one app, you can keep th
 
 ## Sleep Is Study Time
 
-The phone in your bed at midnight is not helping you revise. It is destroying tomorrow's revision. Charge your phone in another room. If your family shares a room, put the phone screen-down across the space, on airplane mode. Six hours of good sleep beats eight hours interrupted by notifications every single time.
+The phone in your bed at midnight is not helping you revise. It is destroying tomorrow's revision. Charge your phone in another room. If your family shares a room, put the phone screen-down across the space, on airplane mode. Protect sufficient sleep and reduce avoidable nighttime interruptions.
 
 ## The Problem Is Interruption Cost, Not Time Lost
 
@@ -372,10 +372,6 @@ Willpower fails predictably when you are tired, so change the setup instead. Put
 ## When The Phone Is The Study Tool
 
 Many students study entirely on a phone, so "put it away" is useless advice. Instead, use focus mode to allow only your study app, keep the browser closed, and download material in advance so you can switch the network off completely while you work. Studying offline is the single most effective focus setting available on a phone.
-
-## Work In Honest Blocks
-
-Try twenty-five minutes of work and five of rest, and treat the rest as mandatory rather than optional. During rest, stand and look away from screens rather than scrolling, because scrolling refills your attention with new open loops. After four blocks take a longer break. Track only the number of completed blocks each day; that single number tells you more about your week than hours claimed at a desk.
 
 ## A Worked Example: A Distraction-Proof 90 Minutes
 
@@ -495,7 +491,7 @@ Daily to-do lists fail because a single interruption breaks the whole day. A wee
 
 ## The 25-5 Rule
 
-Long study sessions feel productive but retain little. Break every study block into 25 minutes of focused work, then 5 minutes off your seat — stretch, drink water, look outside. Four cycles equal a two-hour session. Use your phone timer, put the phone face-down across the room, and do not touch it during the 25 minutes. This single rule doubles most students' effective study output.
+Long study sessions feel productive but retain little. Break every study block into 25 minutes of focused work, then 5 minutes off your seat — stretch, drink water, look outside. Four cycles equal a two-hour session. Use your phone timer, put the phone face-down across the room, and do not touch it during the 25 minutes. Treat this as a starting routine and adjust the session length to your task and energy.
 
 ## Batch Similar Tasks
 
@@ -503,7 +499,7 @@ Switching between subjects burns mental energy. Instead of "one hour math, one h
 
 ## Protect One Full Rest Day
 
-Sunday afternoon should be genuinely off. Rest is not laziness — it is when your brain consolidates the week's learning into long-term memory. Students who study seven days a week almost always score lower than students who study six days and rest one.
+Sunday afternoon should be genuinely off. Rest is not laziness — it is when your brain consolidates the week's learning into long-term memory. Allow time for rest and sleep; a sustainable schedule is more useful than one you cannot maintain.
 
 ## Track, Do Not Judge
 
@@ -527,7 +523,7 @@ Every Sunday, count completed blocks and compare with planned blocks. If you com
 
 ## A Worked Example: A Realistic Weekly Skeleton
 
-Suppose you wake at 5:00 AM, help at home until 6:30, attend school 7:00 AM to 3:00 PM, and have evening chores. A realistic skeleton protects three blocks: 5:30–6:30 AM on weekdays (before chores), a two-hour block Saturday morning, and one hour Sunday evening for the following week's planning and offline downloads. That is roughly eight protected hours a week — modest, but consistent, and far more than the "study every evening" plan that collapses the first time a chore runs late.
+Suppose you wake at 5:00 AM, help at home until 6:30, attend school 7:00 AM to 3:00 PM, and have evening chores. A realistic skeleton protects three blocks: 4:00–5:00 PM on three weekdays after travel and before evening chores, a two-hour block Saturday morning, and one hour Sunday evening for planning and downloads. That is six protected hours a week — modest, but consistent, and far more than the "study every evening" plan that collapses the first time a chore runs late.
 
 ## Common Mistakes In Student Time Planning
 
@@ -665,14 +661,6 @@ When they ask "do you have any questions," never say no. Prepare two: one about 
 
 Send a short thank-you email within six hours of the interview. Three sentences: thank them for their time, mention one specific thing you enjoyed discussing, and confirm your interest. Almost no one does this in Rwanda yet — it will make you memorable.
 
-## Research Three Things, Not Everything
-
-Know what the organisation does, who its customers are, and one recent development you can mention naturally. That is enough to sound informed without reciting a website. Interviewers rarely test depth of research; they test whether you cared enough to look.
-
-## Prepare Stories, Not Answers
-
-Most questions are variations on the same five themes: a problem you solved, a conflict you handled, a time you learned quickly, a mistake you made, and why this role. Prepare one short story for each, structured as situation, action, and result, and keep each under ninety seconds. Stories survive unexpected phrasing; memorised answers do not.
-
 ## Handle The Practical Questions Honestly
 
 When asked about a skill you lack, say what you do know, then how you would close the gap and how quickly you have learned something comparable before. Interviewers hire trajectory as often as current ability, and evasion reads worse than a clear gap with a plan.
@@ -746,14 +734,6 @@ Ambitious reading goals collapse because they require a free hour you do not hav
 ## Attach Reading To Something Fixed
 
 Habits stick when they ride on existing routines. Read during the commute, immediately after your evening meal, or in the ten minutes before sleep. Choosing "whenever I have time" guarantees failure, because unclaimed time is always claimed by something else.
-
-## Abandon Books Without Guilt
-
-Finishing a book you dislike teaches you to associate reading with obligation. Give a book fifty pages; if it has not earned your attention, stop and start another. Readers who abandon freely read far more in a year than readers who trudge.
-
-## Keep A One-Line Record
-
-After each book, write a single sentence about what you will actually use or remember. This takes thirty seconds, dramatically improves retention, and after a year gives you a list that is genuinely useful when writing, arguing, or preparing for interviews. Mix genres deliberately — one technical book, then one story — so reading never becomes a second syllabus.
 
 ## A Worked Example: Twenty Pages A Day For A Month
 
@@ -973,6 +953,10 @@ Look back at your school assignments and projects. A simple website built for a 
 
 For every project, write a short description covering: what problem it solved, what tools or technologies you used, what your specific contribution was if it was a group project, and one challenge you overcame. This written explanation often matters more to an interviewer than the project itself, because it proves you understand what you built rather than having copied it.
 
+## Worked Example: A Project README
+
+For a classroom inventory website, a clear entry could read: "Purpose: record stock movements for a fictional school shop. Tools: PHP and MySQL. My contribution: designed the products table and wrote the add-stock form. To run: import the supplied sample database, configure a local connection and open the project in a local PHP server. Check: adding three sample items should show all three in the stock list. Limitation: this classroom version has no production security review and must not store real customer information." Include screenshots and the actual installation steps for your own project, not copied claims.
+
 ## Choose A Simple Place To Host It
 
 You do not need a paid website. A free GitHub account can host code projects with a short README file explaining each one. A simple Google Site or a single PDF document can hold screenshots and descriptions for non-code work like network diagrams or multimedia projects. What matters is that the link or file is easy to share and opens correctly on any device.
@@ -1088,6 +1072,25 @@ Technical English in a workshop is mostly instructions and warnings: "disconnect
 ## Build A Trade-Specific Glossary
 
 Keep a small notebook split by category: tools, actions, safety, and measurements. For each new English word you meet in your specific trade, write it with a short definition in your own words and, if useful, the Kinyarwanda equivalent. A student in electrical installation needs different words from a student in tailoring or catering — build your glossary around your own trade, not a generic list.
+
+## A Starter Workshop Glossary
+
+- Inspect: look carefully for damage or a problem. Example: "Inspect the cable before use."
+- Measure: find a size or quantity using an appropriate instrument. Example: "Measure the board in centimetres."
+- Tighten: make a fastening more secure. Example: "Tighten according to the equipment instructions."
+- Loosen: make a fastening less tight. Example: "Ask the trainer which fastener to loosen."
+- Fault: a problem that prevents normal operation. Example: "Record the fault before attempting a repair."
+- Quote: an estimated or proposed price for a job. Example: "The customer requested a written quote."
+- Isolate: separate equipment from a source of energy using the approved procedure. This is a safety term, not permission for a learner to work on live equipment.
+
+## Worked Dialogue: Confirming A Measurement
+
+Trainer: "What length did you measure?"
+Learner: "I measured twenty-five centimetres. Is that the required length?"
+Trainer: "Check the drawing before proceeding."
+Learner: "The drawing says twenty-five millimetres, not centimetres. I will check the units again."
+
+The important habit is to repeat both the number and unit. Twenty-five centimetres equals 250 millimetres, so it is ten times twenty-five millimetres. Ask for clarification rather than guessing, and follow your trainer's safety instructions.
 
 ## Practice Reading Manuals And Labels Deliberately
 

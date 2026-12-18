@@ -42,7 +42,7 @@ jobs:
 
       - name: SPA fallback + custom domain
         run: |
-          cp dist/index.html dist/404.html
+          test -f dist/404.html
           echo "smartmindz.site" > dist/CNAME
 
       - name: Setup Pages

@@ -5,7 +5,7 @@
 //    crawlers see genuine content without executing JavaScript.
 // Run with: bunx tsx scripts/prerender-routes.mts
 
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 
 const BASE = "https://smartmindz.site";
@@ -33,6 +33,7 @@ const esc = (s: string) =>
 // ---- Load blog posts (source of truth) ----
 const { posts: blogPosts } = await import("../src/data/blogPosts.ts");
 const { isPublicArticle } = await import("../src/lib/publicContent.ts");
+const { guideExamples } = await import("../src/data/guideExamples.ts");
 
 const mdToHtml = (md: string): string =>
   md
@@ -120,7 +121,7 @@ const routes: RouteMeta[] = [
     body: `<h1>SmartMind Blog</h1>
 <p>Original study tips, career guides, and learning strategies written for Rwandan TVET students.</p>
 <ul>${blogPosts
-      .filter((p: any) => p.status !== "draft")
+      .filter(isPublicArticle)
       .map((p: any) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a> — ${esc(p.description)}</li>`)
       .join("")}</ul>`,
   },
@@ -250,8 +251,8 @@ for (const post of blogPosts as any[]) {
   if (!isPublicArticle(post)) continue;
   routes.push({
     path: `blog/${post.slug}`,
-    title: post.title.length > 60 ? post.title.slice(0, 57) + "…" : post.title,
-    description: post.description.slice(0, 158),
+    title: `${post.title} — SmartMind Blog`,
+    description: post.description,
     body: `<article>
 <h1>${esc(post.title)}</h1>
 <p><em>By ${esc(post.author || "Bernard Mukunzi")} — SmartMind</em></p>
@@ -275,6 +276,8 @@ try {
 <ul>${list.map((g) => `<li><a href="/guides/${g.slug}">${esc(g.title || g.subject)}</a></li>`).join("")}</ul>`,
     });
     for (const g of list) {
+      const example = guideExamples[g.slug];
+      const exampleHtml = example ? `<h2>Worked classroom example</h2><p><strong>Objective:</strong> ${esc(example.objective)}</p><p>${esc(example.task)}</p><ol>${example.steps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol><p><strong>Check your reasoning:</strong> ${esc(example.check)}</p>` : "";
       const introText = Array.isArray(g.intro) ? g.intro.join(" ") : String(g.intro || "");
       const introHtml = (Array.isArray(g.intro) ? g.intro : [g.intro].filter(Boolean))
         .map((p: string) => `<p>${esc(p)}</p>`)
@@ -293,13 +296,14 @@ try {
         .join("\n");
       routes.push({
         path: `guides/${g.slug}`,
-        title: `${g.title || g.subject} — Study Guide | SmartMind`.slice(0, 60),
-        description: introText.replace(/\s+/g, " ").slice(0, 158),
+        title: `${g.subject} Study Guide | SmartMind`,
+        description: g.description || introText.replace(/\s+/g, " ").slice(0, 158),
         body: `<article>
 <h1>${esc(g.title || g.subject)}</h1>
 ${introHtml}
 ${sections}
 ${modules ? `<h2>Modules</h2>\n${modules}` : ""}
+${exampleHtml}
 ${questions ? `<h2>Practice questions</h2>\n${questions}` : ""}
 </article>`,
       });
@@ -312,27 +316,28 @@ ${questions ? `<h2>Practice questions</h2>\n${questions}` : ""}
 // ---- Stamp each route's HTML ----
 const headFor = (r: RouteMeta) => {
   const url = `${BASE}/${r.path}`;
-  const robots = r.noindex ? `<meta name="robots" content="noindex" />` : "";
+  const robots = `<meta data-rh="true" name="robots" content="${r.noindex ? "noindex,follow" : "index,follow"}" />`;
   return `<title>${esc(r.title)}</title>
-    <meta name="description" content="${esc(r.description)}" />
-    <link rel="canonical" href="${url}" />
+    <meta data-rh="true" name="description" content="${esc(r.description)}" />
+    <link data-rh="true" rel="canonical" href="${url}" />
     ${robots}
-    <meta property="og:title" content="${esc(r.title)}" />
-    <meta property="og:description" content="${esc(r.description)}" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="${url}" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="${esc(r.title)}" />
-    <meta name="twitter:description" content="${esc(r.description)}" />`;
+    <meta data-rh="true" property="og:title" content="${esc(r.title)}" />
+    <meta data-rh="true" property="og:description" content="${esc(r.description)}" />
+    <meta data-rh="true" property="og:type" content="${r.path.startsWith("blog/") || r.path.startsWith("guides/") ? "article" : "website"}" />
+    <meta data-rh="true" property="og:url" content="${url}" />
+    <meta data-rh="true" name="twitter:card" content="summary" />
+    <meta data-rh="true" name="twitter:title" content="${esc(r.title)}" />
+    <meta data-rh="true" name="twitter:description" content="${esc(r.description)}" />`;
 };
 
 const stamp = (r: RouteMeta): string => {
   // Replace the shell's head title/description block with route-specific tags.
   let html = shell.replace(/<title>[\s\S]*?<\/title>/, "");
-  html = html.replace(/<meta name="description"[^>]*>/, "");
-  html = html.replace(/<link rel="canonical"[^>]*>/, "");
-  html = html.replace(/<meta property="og:[^"]*"[^>]*>/g, "");
-  html = html.replace(/<meta name="twitter:[^"]*"[^>]*>/g, "");
+  html = html.replace(/<meta[^>]*name="description"[^>]*>/, "");
+  html = html.replace(/<link[^>]*rel="canonical"[^>]*>/, "");
+  html = html.replace(/<meta[^>]*name="robots"[^>]*>/g, "");
+  html = html.replace(/<meta data-rh="true" property="og:[^"]*"[^>]*>/g, "");
+  html = html.replace(/<meta data-rh="true" name="twitter:[^"]*"[^>]*>/g, "");
   html = html.replace(/<\/title>/, `</title>`); // no-op safeguard
   html = html.replace(/(<meta name="viewport"[^>]*>)/, `$1\n    ${headFor(r)}`);
   // Leave startup to React: no splash or hidden crawler-only copy.
@@ -353,7 +358,13 @@ for (const r of routes) {
 }
 
 // SPA fallback for unknown routes + custom domain.
-copyFileSync(indexPath, resolve(distDir, "404.html"));
+writeFileSync(resolve(distDir, "404.html"), stamp({
+  path: "404.html",
+  title: "Page not found — SmartMind",
+  description: "This SmartMind page could not be found. Browse the library, study guides or contact the team.",
+  noindex: true,
+  body: '<h1>Page not found</h1><p>The requested page does not exist or has moved.</p><p><a href="/">Home</a> · <a href="/library">TVET Library</a> · <a href="/guides">Study Guides</a> · <a href="/contact">Contact</a></p>',
+}));
 writeFileSync(resolve(distDir, "CNAME"), "smartmindz.site");
 
 // Generate sitemap.xml from the same route list so it can never drift

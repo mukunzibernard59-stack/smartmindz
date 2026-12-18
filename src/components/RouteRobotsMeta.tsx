@@ -14,10 +14,9 @@ const NOINDEX = [/^\/admin/, /^\/quiz/, /^\/chat/, /^\/learn\/?$/, /^\/ai-writer
 const RouteRobotsMeta: React.FC = () => {
   const { pathname } = useLocation();
   const noindex = NOINDEX.some((r) => r.test(pathname));
-  if (!noindex) return null;
   return (
     <Helmet>
-      <meta name="robots" content="noindex,follow" />
+      <meta name="robots" content={noindex ? "noindex,follow" : "index,follow"} />
     </Helmet>
   );
 };

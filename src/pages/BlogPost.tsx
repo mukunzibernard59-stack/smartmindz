@@ -1,5 +1,8 @@
 import React from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import NotFound from './NotFound';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
@@ -8,21 +11,11 @@ import { getPost, posts } from '@/data/blogPosts';
 import { isPublicArticle } from '@/lib/publicContent';
 import { Calendar, Clock, ArrowLeft } from 'lucide-react';
 
-const renderMarkdown = (md: string) => {
-  const blocks = md.split(/\n\n+/);
-  return blocks.map((b, i) => {
-    if (b.startsWith('## ')) {
-      return <h2 key={i} className="text-2xl font-bold mt-8 mb-3">{b.slice(3)}</h2>;
-    }
-    return <p key={i} className="mb-4 leading-relaxed text-foreground/90">{b}</p>;
-  });
-};
-
 const BlogPost: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const post = slug ? getPost(slug) : undefined;
 
-  if (!post || !isPublicArticle(post)) return <Navigate to="/blog" replace />;
+  if (!post || !isPublicArticle(post)) return <NotFound />;
 
   const related = posts
     .filter((p) => p.slug !== post.slug && isPublicArticle(p))
@@ -62,7 +55,7 @@ const BlogPost: React.FC = () => {
         ]}
       />
       <Navbar />
-      <main className="container mx-auto px-4 py-12 max-w-3xl">
+      <main className="container mx-auto px-4 pt-24 pb-12 max-w-3xl">
         <Link to="/blog" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary mb-6">
           <ArrowLeft className="h-4 w-4" /> Back to blog
         </Link>
@@ -89,7 +82,7 @@ const BlogPost: React.FC = () => {
           )}
 
           <div className="prose prose-lg max-w-none">
-            {renderMarkdown(post.content)}
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
           </div>
 
           {post.nextStep && (

@@ -108,7 +108,7 @@ const Navbar: React.FC = () => {
             </div>
 
             {/* Main navigation */}
-            <div className="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Main navigation">
+            <div className="hidden xl:flex items-center gap-1 lg:gap-2" aria-label="Main navigation">
               {navLinks.map((link) => (
                 <Link
                   key={link.to}
@@ -126,7 +126,7 @@ const Navbar: React.FC = () => {
             </div>
 
             {/* Right Side — balanced spacing across install / language / theme / profile */}
-            <div className="hidden md:flex items-center gap-4 lg:gap-5">
+            <div className="hidden xl:flex items-center gap-4 lg:gap-5">
               {isInstallable && (
                 <TooltipProvider>
                   <Tooltip>
@@ -185,9 +185,9 @@ const Navbar: React.FC = () => {
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="flex md:hidden items-center gap-2">
+            <div className="flex xl:hidden items-center gap-2">
               <ThemeToggle floating={false} className="h-8 w-8" />
-              <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+              <Button variant="ghost" size="icon" aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileMenuOpen} aria-controls="mobile-navigation" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
                 {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </Button>
             </div>
@@ -195,7 +195,7 @@ const Navbar: React.FC = () => {
 
           {/* Mobile Menu */}
           {mobileMenuOpen && (
-            <div className="md:hidden py-4 border-t border-border/50 animate-fade-in">
+            <div id="mobile-navigation" className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto py-4 border-t border-border/50 animate-fade-in">
               <div className="flex flex-col gap-2">
                 {navLinks.map((link) => (
                   <Link

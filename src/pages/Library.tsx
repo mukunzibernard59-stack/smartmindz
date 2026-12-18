@@ -271,7 +271,7 @@ const Library: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-background">
       <SEO
         title="Rwanda TVET Learning Library | SmartMind"
-        description="Browse official Rwanda TVET courses, levels L3/L4/L5, modules, notes, PDFs and quizzes inside one app."
+        description="Browse available TVET course notes and PDFs organized by course, level and module. SmartMind is an independent learning platform."
         path="/library"
       />
       <Navbar />
@@ -295,10 +295,10 @@ const Library: React.FC = () => {
                 Learn Your Trade. Inside the App.
               </h1>
               <p className="text-sm text-muted-foreground max-w-xl mx-auto">
-                Official TVET sectors, courses, L3/L4/L5 levels, modules and resources rendered with cached navigation.
+                Available course notes and documents, organized by sector, course, level and module.
               </p>
               <p className="text-xs text-muted-foreground max-w-xl mx-auto mt-2">
-                Materials are based on curriculum published by the Rwanda TVET Board (RTB) and remain the property of their original authors. See our copyright policy for sources and takedown requests.
+                SmartMind is independent of the Rwanda TVET Board (RTB). Third-party materials remain the property of their original authors; check each document’s source information and our copyright policy.
               </p>
             </div>
           )}

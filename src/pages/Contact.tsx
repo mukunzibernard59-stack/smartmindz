@@ -25,7 +25,7 @@ const Contact: React.FC = () => (
       }}
     />
     <Navbar />
-    <main className="container mx-auto px-4 py-12 max-w-3xl">
+    <main className="container mx-auto px-4 pt-24 pb-12 max-w-3xl">
       <article className="prose prose-invert max-w-none">
         <h1 className="text-4xl md:text-5xl font-bold mb-4">Contact SmartMind</h1>
         <p className="text-xl text-muted-foreground mb-8">

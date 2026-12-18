@@ -15,7 +15,7 @@ const Guides: React.FC = () => (
       path="/guides"
     />
     <Navbar />
-    <main className="container mx-auto px-4 py-12 max-w-5xl">
+    <main className="container mx-auto px-4 pt-24 pb-12 max-w-5xl">
       <h1 className="text-4xl md:text-5xl font-bold mb-4">TVET Study Guides</h1>
       <p className="text-lg text-muted-foreground mb-10 max-w-2xl">
         Free, public study guides covering the main TVET subject areas — key topics explained in plain
